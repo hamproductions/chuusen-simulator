@@ -9,6 +9,9 @@ import { Link } from '../ui/link';
 import { Text } from '../ui/text';
 import { SentryContext } from './SentryContext';
 import { Center, Stack, Wrap } from 'styled-system/jsx';
+
+const ownStorageKeys = ['lotterySimulatorInputs'];
+
 class ErrorBoundaryInner extends React.Component<
   WithTranslation & { children: React.ReactNode },
   { error?: Error; info?: ErrorInfo }
@@ -80,7 +83,7 @@ class ErrorBoundaryInner extends React.Component<
               <Button
                 variant="subtle"
                 onClick={() => {
-                  localStorage.clear();
+                  ownStorageKeys.forEach((key) => localStorage.removeItem(key));
                   window.location.reload();
                 }}
               >
